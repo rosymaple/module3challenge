@@ -15,14 +15,20 @@ namespace module3challenge.Pages
         [BindProperty]
         public int DayOfWeek { get; set; }
 
+        // set string as .Empty (instead of maybe null or string?)
+        // .Empty is more intentional than null
+        // string values are non-nullable 
+
         public string HungerMessage { get; set; } = string.Empty;
         public string SoundMessage { get; set; } = string.Empty;
         public string DayMessage { get; set; } = string.Empty;
 
+        // onPost returns data after user clicks submit button
+
         public void OnPost()
         {
 
-            // Add your if-else statement here
+            // nested if-else statements for output logic
 
             if (HungerLevel >= 8)
             {
@@ -37,13 +43,13 @@ namespace module3challenge.Pages
                 HungerMessage = "Tortoise: Slow and steady—I'll have some lettuce.";
             }
 
-
-            // Add your ternary operator here
+            // evaluates Boolean condition to determine SoundMessage result
+            // first = true, second = false
 
             SoundMessage = (HungerLevel >= 8) ? "Listen to the Lion: Roar!" : "Listen to the Monkey: Ooh ooh!";
 
-            // Add your switch statement here
-
+            // switch cases are more readable than nested if-else statements
+            // default runs if no other case matches
 
             switch (DayOfWeek)
             {

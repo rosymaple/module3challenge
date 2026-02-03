@@ -8,6 +8,8 @@
 
 <form method="post">
 
+    <!-- asp-for is Razor page syntax for binding view (front end/html) to model(back end logic) -->
+
     <label asp-for="HungerLevel">Enter Hunger Level (1-10):</label>
 
     <input asp-for="HungerLevel" type="number", name="hungerLevel", min="1", and max="10"/>
@@ -20,7 +22,7 @@
     
 </form>
 
-
+<!-- if HungerMessage is not null, print data -->
 
 @if (!string.IsNullOrEmpty(Model.HungerMessage))
 {
