@@ -1,0 +1,32 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h1>Zoo Simulator</h1>
+
+<form method="post">
+
+    <label asp-for="HungerLevel">Enter Hunger Level (1-10):</label>
+
+    <input asp-for="HungerLevel" type="number", name="hungerLevel", min="1", and max="10"/>
+
+    <label asp-for="DayOfWeek">Enter Day of Week (1-7):</label>
+
+    <input asp-for="DayOfWeek" type="number", name="dayOfWeek", min="1", and max="7"/>
+
+    <button type="submit">Check Status</button>
+    
+</form>
+
+
+
+@if (!string.IsNullOrEmpty(Model.HungerMessage))
+{
+    <p>Results:</p>
+    <p>Hunger: @Model.HungerMessage</p>
+    <p>Sound: @Model.SoundMessage</p>
+    <p>Day: @Model.DayMessage</p>
+}
+
